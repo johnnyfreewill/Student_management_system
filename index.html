@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e40af;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    .delete {
+      background: #dc2626;
+    }
+    .delete:hover {
+      background: #991b1b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Student Management System</h1>
+
+    <input type="text" id="roll" placeholder="Roll Number" />
+    <input type="text" id="name" placeholder="Student Name" />
+    <input type="number" id="age" placeholder="Age" />
+    <input type="text" id="course" placeholder="Course" />
+
+    <button onclick="addStudent()">Add Student</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Roll No</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Course</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    let students = [];
+
+    function addStudent() {
+      const roll = document.getElementById('roll').value;
+      const name = document.getElementById('name').value;
+      const age = document.getElementById('age').value;
+      const course = document.getElementById('course').value;
+
+      if (!roll || !name || !age || !course) {
+        alert('Please fill all fields');
+        return;
+      }
+
+      students.push({ roll, name, age, course });
+      displayStudents();
+      clearFields();
+    }
+
+    function displayStudents() {
+      const table = document.getElementById('studentTable');
+      table.innerHTML = '';
+
+      students.forEach((s, index) => {
+        table.innerHTML += `
+          <tr>
+            <td>${s.roll}</td>
+            <td>${s.name}</td>
+            <td>${s.age}</td>
+            <td>${s.course}</td>
+            <td><button class="delete" onclick="deleteStudent(${index})">Delete</button></td>
+          </tr>`;
+      });
+    }
+
+    function deleteStudent(index) {
+      students.splice(index, 1);
+      displayStudents();
+    }
+
+    function clearFields() {
+      document.getElementById('roll').value = '';
+      document.getElementById('name').value = '';
+      document.getElementById('age').value = '';
+      document.getElementById('course').value = '';
+    }
+  </script>
+</body>
+</html>
